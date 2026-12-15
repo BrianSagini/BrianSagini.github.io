@@ -58,9 +58,54 @@ section{padding:57px 0;border-top:1px solid var(--line)}.section-head{display:fl
 .enquiry-note{font-size:10px;color:#9fb2ca}
 @media(max-width:600px){.enquiry-form{grid-template-columns:1fr}.enquiry-field.full,.enquiry-categories,.enquiry-actions{grid-column:auto}.category-options{gap:7px}}
 
+
+/* Interactive portfolio experience */
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+section[id]{scroll-margin-top:104px}
+header.site{transition:background .25s,box-shadow .25s}
+header.site.scrolled{background:rgba(8,19,33,.94);box-shadow:0 10px 32px #0004}
+.navlinks{align-items:center;gap:clamp(8px,1.5vw,20px)}
+.navlinks a{position:relative;transition:color .2s,opacity .2s}
+.navlinks a::after{content:"";position:absolute;left:10px;right:10px;bottom:-7px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--blue),var(--purple));transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.navlinks a:hover::after,.navlinks a.active::after{transform:scaleX(1)}
+.navlinks a.active{color:var(--teal)}
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:1000;pointer-events:none;background:#ffffff12}
+.scroll-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue),var(--purple));box-shadow:0 0 12px #35e0cf80}
+.reveal-ready [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal-ready [data-reveal].revealed{opacity:1;transform:none}
+.reveal-ready [data-reveal="left"]{transform:translateX(-24px)}
+.reveal-ready [data-reveal="left"].revealed{transform:none}
+.reveal-ready [data-reveal="right"]{transform:translateX(24px)}
+.reveal-ready [data-reveal="right"].revealed{transform:none}
+.interaction-cursor{position:fixed;left:0;top:0;width:30px;height:30px;z-index:1100;pointer-events:none;opacity:0;transform:translate(-100px,-100px);transition:opacity .2s;will-change:transform}
+html.has-custom-cursor .interaction-cursor{opacity:1}
+.interaction-cursor svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px #0005);transform-origin:15% 85%;transition:transform .18s}
+.interaction-cursor .pencil-fill{fill:#35e0cf;stroke:#071a2b;stroke-width:1.5;stroke-linejoin:round}
+.interaction-cursor.hot svg{transform:rotate(-18deg) scale(1.22)}
+.interaction-cursor.hot .pencil-fill{fill:#aa82ff}
+html.has-custom-cursor,html.has-custom-cursor body,html.has-custom-cursor body *{cursor:none!important}
+.cursor-ripple{position:fixed;z-index:1090;width:12px;height:12px;margin:-6px;border:2px solid var(--teal);border-radius:50%;pointer-events:none;animation:cursorRipple .55s ease-out forwards}
+@keyframes cursorRipple{to{transform:scale(4.8);opacity:0}}
+.projects{scroll-snap-type:x mandatory}
+.project{scroll-snap-align:start;transition:transform .25s,border-color .25s,box-shadow .25s}
+.project:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:0 16px 36px #0003}
+.project-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 16px}
+.project-controls button{border:1px solid #3c5a7b;border-radius:999px;background:#10243a;color:var(--ink);padding:8px 14px;font:700 11px Manrope,system-ui,sans-serif;cursor:pointer;transition:.2s}
+.project-controls button:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+.project-count{font:11px "DM Mono",monospace;color:var(--muted);min-width:50px;text-align:center}
+@media(max-width:780px){
+ .navlinks{display:flex;gap:7px;flex-wrap:wrap}
+ .navlinks a{display:inline-flex!important;font-size:10px;padding:5px 4px}
+ .navlinks a::after{left:3px;right:3px}
+}
+@media(max-width:520px){.interaction-cursor{display:none!important}.project-controls{justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal-ready [data-reveal]{opacity:1;transform:none;transition:none}.cursor-ripple{display:none}}
+
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+<div class="interaction-cursor" aria-hidden="true"><svg viewBox="0 0 36 36"><path class="pencil-fill" d="M5 27.5 23.8 5.8a3.8 3.8 0 0 1 5.4 5.4L10.4 30l-7 2z"/><path d="m5 27.5 5.4 5.4" fill="none" stroke="#071a2b" stroke-width="1.5"/><path d="m23.8 5.8 5.4 5.4" fill="none" stroke="#071a2b" stroke-width="1.2"/></svg></div>
 <header class="site"><div class="wrap nav"><a class="brand" href="#">BS<span>.</span></a><nav class="navlinks"><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div></header>
 <main class="wrap">
 <section class="hero" style="border:0">
@@ -78,7 +123,7 @@ section{padding:57px 0;border-top:1px solid var(--line)}.section-head{display:fl
 </div></section>
 
 <section id="work"><div class="section-head"><div><div class="section-no">03 / Selected projects</div><h2>Work built around<br>real questions.</h2></div><p>Selected repositories demonstrate data orchestration, analytical engineering, machine learning and financial risk. Open each project for its architecture, methodology and implementation details.</p></div>
-<div class="projects">
+<div class="project-controls" aria-label="Browse projects"><button type="button" id="projectsPrev" aria-label="Previous projects">← Previous</button><span class="project-count" id="projectCount">01 / 06</span><button type="button" id="projectsNext" aria-label="Next projects">Next →</button></div><div class="projects">
 <article class="project"><div class="meta">DATA ENGINEERING · CLIMATE ANALYTICS</div><h3>Climate Risk & Business Impact Analyzer</h3><p>An end-to-end workflow combining historical climate data with business exposure assumptions to calculate location-level risk indicators and scenario-based financial impacts.</p><div class="tags"><span class="tag">Airflow</span><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">Streamlit</span></div><div class="links"><a href="https://github.com/BrianSagini/climate-risk-business-impact-analyzer" target="_blank" rel="noopener">Repository ↗</a><a href="https://climate-risk-business-impact.streamlit.app/" target="_blank" rel="noopener">Dashboard ↗</a></div></article>
 <article class="project"><div class="meta">AI ENGINEERING · FRAUD INTELLIGENCE</div><h3>Fraud Pattern Evolution Tracker</h3><p>A fraud analytics pipeline combining Isolation Forest anomaly detection with graph-based account relationship analysis, explainable alerts and model evaluation against synthetic ground truth.</p><div class="tags"><span class="tag">scikit-learn</span><span class="tag">NetworkX</span><span class="tag">Airflow</span><span class="tag">PostgreSQL</span><span class="tag">Python</span></div><div class="links"><a href="https://github.com/BrianSagini/fraud-pattern-evolution-tracker" target="_blank" rel="noopener">Repository ↗</a><a href="https://fraud-pattern-evolution.streamlit.app/" target="_blank" rel="noopener">Dashboard ↗</a></div></article>
 <article class="project"><div class="meta">AI ENGINEERING · RESPONSIBLE AI</div><h3>AI Hiring Bias Detector</h3><p>A fairness-auditing project examining recruitment funnel outcomes, group selection rates and potential adverse impact using a transparent analytical workflow.</p><div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Fairness Analysis</span><span class="tag">Streamlit</span></div><div class="links"><a href="https://github.com/BrianSagini/ai-hiring-bias-detector" target="_blank" rel="noopener">Repository ↗</a><a href="https://ai-hiring-bias-detector.streamlit.app/" target="_blank" rel="noopener">Dashboard ↗</a></div></article>
@@ -166,4 +211,52 @@ section{padding:57px 0;border-top:1px solid var(--line)}.section-head{display:fl
 </main>
 <footer><div class="wrap foot"><span>© <span id="year">2026</span> Brian Sagini Nyakonu. Built with purpose.</span><span>Nairobi, Kenya · <a href="tel:+254728864373">0728 864 373</a> · <a href="mailto:briansagich12@gmail.com">briansagich12@gmail.com</a></span></div></footer>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+
+<script>
+(function(){
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const header=document.querySelector('header.site');
+ const bar=document.getElementById('scrollProgressBar');
+ const navLinks=[...document.querySelectorAll('.navlinks a[href^="#"]')];
+ const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ const updateScroll=()=>{
+   const max=document.documentElement.scrollHeight-window.innerHeight;
+   if(bar) bar.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+   if(header) header.classList.toggle('scrolled',window.scrollY>12);
+ };
+ window.addEventListener('scroll',updateScroll,{passive:true}); updateScroll();
+ if('IntersectionObserver' in window){
+   const navObserver=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{if(entry.isIntersecting){
+       navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+     }});
+   },{rootMargin:'-25% 0px -60% 0px',threshold:0});
+   sections.forEach(s=>navObserver.observe(s));
+   document.documentElement.classList.add('reveal-ready');
+   const revealObserver=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');revealObserver.unobserve(entry.target);}});
+   },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+   document.querySelectorAll('main section,.project,.stack-card,.timeline,.cert,.enquiry-wrap').forEach((el,i)=>{
+     el.setAttribute('data-reveal',''); el.style.transitionDelay=(i%4)*65+'ms'; revealObserver.observe(el);
+   });
+ }
+ // Smoothly browse the project shelf one card at a time.
+ const shelf=document.querySelector('.projects'), cards=shelf?[...shelf.querySelectorAll('.project')]:[];
+ const count=document.getElementById('projectCount');
+ function projectIndex(){if(!shelf||!cards.length)return 0;let best=0,dist=Infinity;cards.forEach((card,i)=>{const d=Math.abs(card.getBoundingClientRect().left-shelf.getBoundingClientRect().left);if(d<dist){dist=d;best=i;}});return best;}
+ function moveProject(dir){if(!cards.length)return;const i=Math.max(0,Math.min(cards.length-1,projectIndex()+dir));cards[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest',inline:'start'});if(count)count.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');}
+ const prev=document.getElementById('projectsPrev'),next=document.getElementById('projectsNext');
+ if(prev)prev.addEventListener('click',()=>moveProject(-1));if(next)next.addEventListener('click',()=>moveProject(1));
+ if(shelf){shelf.addEventListener('scroll',()=>{if(count){const i=projectIndex();count.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');}},{passive:true});}
+ // Custom pencil cursor and click ink ripple on mouse/trackpad devices only.
+ if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+   const cursor=document.querySelector('.interaction-cursor');let raf=0,x=0,y=0;
+   document.addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{cursor.style.transform='translate3d('+(x-4)+'px,'+(y-27)+'px,0)';raf=0;document.documentElement.classList.add('has-custom-cursor');});},{passive:true});
+   document.addEventListener('mouseover',e=>cursor.classList.toggle('hot',!!e.target.closest('a,button,[role="button"]')));
+   document.addEventListener('mouseleave',()=>document.documentElement.classList.remove('has-custom-cursor'));
+   document.addEventListener('mousedown',e=>{const dot=document.createElement('span');dot.className='cursor-ripple';dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';document.body.appendChild(dot);dot.addEventListener('animationend',()=>dot.remove(),{once:true});});
+ }
+})();
+</script>
+
 </body></html>
