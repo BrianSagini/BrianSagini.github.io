@@ -31,6 +31,33 @@ section{padding:57px 0;border-top:1px solid var(--line)}.section-head{display:fl
 @media(max-width:780px){.hero{grid-template-columns:1fr;padding:60px 0 42px;gap:25px}.stats{grid-template-columns:repeat(2,1fr)}.about-grid,.pillars,.projects,.stack{grid-template-columns:1fr}.more{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-head p{margin-top:10px}.contact{display:block}.contact .cta{margin-top:16px}.navlinks{gap:12px}.navlinks a:nth-child(2),.navlinks a:nth-child(4){display:none}}
 @media(max-width:480px){.wrap{width:calc(100% - 30px)}.more,.education{grid-template-columns:1fr}.timeline{grid-template-columns:1fr;gap:3px}.foot{display:block}.foot span{display:block;margin-top:5px}.hero h1{font-size:45px}}
 @media print{header.site{position:static}}
+
+/* Contact enquiry form */
+.enquiry-wrap{margin-top:22px;padding:clamp(20px,4vw,34px);border:1px solid #35617a;border-radius:16px;background:linear-gradient(145deg,#10243a 0%,#132b48 54%,#251d43 100%);box-shadow:0 18px 48px #0003}
+.enquiry-wrap h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.055em;margin:0 0 5px;color:var(--ink)}
+.enquiry-wrap .form-lead{font-size:12px;color:#c3d0e1;margin:0 0 22px}
+.enquiry-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.enquiry-field{display:flex;flex-direction:column;gap:6px}
+.enquiry-field.full,.enquiry-categories,.enquiry-actions{grid-column:1/-1}
+.enquiry-field label,.enquiry-categories legend{font-size:11px;font-weight:800;color:#eaf5ff}
+.enquiry-field input,.enquiry-field textarea{width:100%;border:1px solid #3c5a7b;border-radius:8px;background:#0a192b;color:#f2f7ff;padding:12px 13px;font:12px Manrope,system-ui,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.enquiry-field input::placeholder,.enquiry-field textarea::placeholder{color:#8197b2}
+.enquiry-field input:focus,.enquiry-field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #35e0cf20}
+.enquiry-field textarea{min-height:135px;resize:vertical}
+.enquiry-categories{border:0;padding:0;margin:0}
+.enquiry-categories legend{margin-bottom:10px}
+.category-options{display:flex;flex-wrap:wrap;gap:9px}
+.category-option{position:relative}
+.category-option input{position:absolute;opacity:0;pointer-events:none}
+.category-option span{display:inline-flex;align-items:center;border:1px solid #3c5a7b;border-radius:999px;padding:8px 12px;color:#cbd9ea;font-size:10px;font-weight:700;cursor:pointer;transition:.2s}
+.category-option input:checked+span{border-color:var(--teal);background:#35e0cf1c;color:#7cf3e7;box-shadow:inset 0 0 0 1px #35e0cf55}
+.category-option input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px}
+.enquiry-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:2px}
+.enquiry-submit{border:0;border-radius:8px;padding:12px 18px;background:linear-gradient(105deg,var(--teal),var(--blue));color:#071a2b;font:800 11px Manrope,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.enquiry-submit:hover{transform:translateY(-2px);box-shadow:0 9px 24px #35e0cf35}
+.enquiry-note{font-size:10px;color:#9fb2ca}
+@media(max-width:600px){.enquiry-form{grid-template-columns:1fr}.enquiry-field.full,.enquiry-categories,.enquiry-actions{grid-column:auto}.category-options{gap:7px}}
+
 </style>
 </head>
 <body>
@@ -95,7 +122,47 @@ section{padding:57px 0;border-top:1px solid var(--line)}.section-head{display:fl
 
 <section id="certifications"><div class="section-head"><div><div class="section-no">06 / Professional development</div><h2>Certifications.</h2></div><p>Additional training supporting my finance, analytics and technology practice.</p></div><div class="certs"><span class="cert">Business Analytics with Excel — Simplilearn, 2024</span><span class="cert">Financial Modeling & Valuation — CFI, 2022</span><span class="cert">Excel Formulas & Functions — Simplilearn, 2022</span><span class="cert">QuickBooks — Summit Institute, 2021</span><span class="cert">Certificate in Computer Studies — KIHBT, 2014</span></div></section>
 
-<section id="contact"><div class="contact"><div><div class="section-no">07 / Let's connect</div><h2>Let's build something useful.</h2><p>Interested in data engineering, applied AI, financial intelligence or solving a complex business problem?</p></div><div class="cta"><a class="btn main" href="mailto:briansagich12@gmail.com">Email me ↗</a><a class="btn" href="tel:+254728864373">Call: 0728 864 373 ↗</a><a class="btn" href="https://www.linkedin.com/in/brian-nyakonu-066185185/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/BrianSagini" target="_blank" rel="noopener">GitHub ↗</a></div></div></section>
+<section id="contact"><div class="contact"><div><div class="section-no">07 / Let's connect</div><h2>Let's build something useful.</h2><p>Interested in data engineering, applied AI, financial intelligence or solving a complex business problem?</p></div><div class="cta"><a class="btn main" href="mailto:briansagich12@gmail.com">Email me ↗</a><a class="btn" href="tel:+254728864373">Call: 0728 864 373 ↗</a><a class="btn" href="https://www.linkedin.com/in/brian-nyakonu-066185185/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/BrianSagini" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+
+<div class="enquiry-wrap">
+  <h3>Hiring, or have a data problem? Tell me about it.</h3>
+  <p class="form-lead">This goes straight to my inbox.</p>
+  <form class="enquiry-form" action="https://formsubmit.co/briansagich12@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New portfolio enquiry">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+    <fieldset class="enquiry-categories">
+      <legend>What's this about?</legend>
+      <div class="category-options">
+        <label class="category-option"><input type="radio" name="enquiry_type" value="A full-time role" required><span>A full-time role</span></label>
+        <label class="category-option"><input type="radio" name="enquiry_type" value="Contract work"><span>Contract work</span></label>
+        <label class="category-option"><input type="radio" name="enquiry_type" value="A collaboration"><span>A collaboration</span></label>
+        <label class="category-option"><input type="radio" name="enquiry_type" value="Feedback"><span>Feedback</span></label>
+      </div>
+    </fieldset>
+    <div class="enquiry-field">
+      <label for="enquiry-name">Your name</label>
+      <input id="enquiry-name" type="text" name="name" placeholder="Your name" autocomplete="name" required>
+    </div>
+    <div class="enquiry-field">
+      <label for="enquiry-company">Company</label>
+      <input id="enquiry-company" type="text" name="company" placeholder="Company or organisation" autocomplete="organization">
+    </div>
+    <div class="enquiry-field full">
+      <label for="enquiry-email">Work email</label>
+      <input id="enquiry-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+    </div>
+    <div class="enquiry-field full">
+      <label for="enquiry-message">Message</label>
+      <textarea id="enquiry-message" name="message" placeholder="Tell me a little about the role, project or problem..." required></textarea>
+    </div>
+    <div class="enquiry-actions">
+      <button class="enquiry-submit" type="submit">SEND IT →</button>
+      <span class="enquiry-note">Your details will only be used to respond to your enquiry.</span>
+    </div>
+  </form>
+</div>
+</section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year">2026</span> Brian Sagini Nyakonu. Built with purpose.</span><span>Nairobi, Kenya · <a href="tel:+254728864373">0728 864 373</a> · <a href="mailto:briansagich12@gmail.com">briansagich12@gmail.com</a></span></div></footer>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
