@@ -56,6 +56,7 @@ section{padding:57px 0;border-top:1px solid var(--line)}.section-head{display:fl
 .enquiry-submit{border:0;border-radius:8px;padding:12px 18px;background:linear-gradient(105deg,var(--teal),var(--blue));color:#071a2b;font:800 11px Manrope,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .enquiry-submit:hover{transform:translateY(-2px);box-shadow:0 9px 24px #35e0cf35}
 .enquiry-note{font-size:10px;color:#9fb2ca}
+#enquiryStatus{font-weight:700}#enquiryStatus.success{color:#7cf3c5}#enquiryStatus.error{color:#ffaaa8}
 @media(max-width:600px){.enquiry-form{grid-template-columns:1fr}.enquiry-field.full,.enquiry-categories,.enquiry-actions{grid-column:auto}.category-options{gap:7px}}
 
 
@@ -172,10 +173,9 @@ html.has-custom-cursor,html.has-custom-cursor body,html.has-custom-cursor body *
 <div class="enquiry-wrap">
   <h3>Hiring, or have a data problem? Tell me about it.</h3>
   <p class="form-lead">This goes straight to my inbox.</p>
-  <form class="enquiry-form" action="https://formsubmit.co/714a7087f26f14f427a5185a7fbf2f37" method="POST">
+  <form class="enquiry-form" id="enquiryForm" action="https://formsubmit.co/714a7087f26f14f427a5185a7fbf2f37" method="POST">
     <input type="hidden" name="_subject" value="New portfolio enquiry">
     <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="https://briansagini.github.io/thank-you.html">
     <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
     <fieldset class="enquiry-categories">
       <legend>What's this about?</legend>
@@ -203,8 +203,9 @@ html.has-custom-cursor,html.has-custom-cursor body,html.has-custom-cursor body *
       <textarea id="enquiry-message" name="message" placeholder="Tell me a little about the role, project or problem..." required></textarea>
     </div>
     <div class="enquiry-actions">
-      <button class="enquiry-submit" type="submit">SEND IT →</button>
+      <button class="enquiry-submit" id="enquirySubmit" type="submit">SEND IT →</button>
       <span class="enquiry-note">Your details will only be used to respond to your enquiry.</span>
+      <span class="enquiry-note" id="enquiryStatus" role="status" aria-live="polite"></span>
     </div>
   </form>
 </div>
@@ -249,6 +250,39 @@ html.has-custom-cursor,html.has-custom-cursor body,html.has-custom-cursor body *
  const prev=document.getElementById('projectsPrev'),next=document.getElementById('projectsNext');
  if(prev)prev.addEventListener('click',()=>moveProject(-1));if(next)next.addEventListener('click',()=>moveProject(1));
  if(shelf){shelf.addEventListener('scroll',()=>{if(count){const i=projectIndex();count.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');}},{passive:true});}
+ // Submit enquiries asynchronously so visitors stay on the portfolio.
+ const enquiryForm=document.getElementById('enquiryForm');
+ if(enquiryForm){
+   const submitButton=document.getElementById('enquirySubmit');
+   const status=document.getElementById('enquiryStatus');
+   enquiryForm.addEventListener('submit',async event=>{
+     event.preventDefault();
+     if(!enquiryForm.reportValidity())return;
+     submitButton.disabled=true;
+     submitButton.textContent='SENDING…';
+     status.textContent='Sending your message securely…';
+     status.className='enquiry-note';
+     try{
+       const response=await fetch(enquiryForm.action,{
+         method:'POST',
+         body:new FormData(enquiryForm),
+         headers:{'Accept':'application/json'}
+       });
+       let result={};
+       try{result=await response.json();}catch(_){}
+       if(!response.ok||result.success===false)throw new Error(result.message||'Submission failed');
+       status.textContent='Thank you. Your message has been submitted successfully — I will get back to you as soon as possible.';
+       status.className='enquiry-note success';
+       enquiryForm.reset();
+       submitButton.textContent='SENT ✓';
+     }catch(error){
+       status.textContent='Your message could not be confirmed. Please check your connection and try again, or email me directly at briansagich12@gmail.com.';
+       status.className='enquiry-note error';
+       submitButton.disabled=false;
+       submitButton.textContent='TRY AGAIN →';
+     }
+   });
+ }
  // Custom pencil cursor and click ink ripple on mouse/trackpad devices only.
  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
    const cursor=document.querySelector('.interaction-cursor');let raf=0,x=0,y=0;
